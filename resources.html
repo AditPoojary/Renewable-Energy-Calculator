@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resources | SDG 7</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Poppins", sans-serif; }
+
+    body {
+      min-height: 100vh;
+      color: #fff;
+      background: url("https://media.istockphoto.com/id/615101444/photo/sunbeams-in-dark-and-foggy-autumn-forest.jpg?s=612x612&w=0&k=20&c=p98_vuWBCUiC-vH4EyifqCcS5XWoU5o6u4XOWmL86qM=") no-repeat center/cover;
+      position: relative;
+      overflow-x: hidden;
+      opacity: 0;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      backdrop-filter: blur(2px);
+      z-index: -1;
+    }
+
+    header {
+      background: rgba(0,0,0,0.6);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      width: 100%;
+      backdrop-filter: blur(4px);
+      z-index: 10;
+    }
+
+    nav h1 { color: #97cc10; font-weight: 600; font-size: 1.6rem; }
+    nav ul { display: flex; list-style: none; gap: 1.5rem; }
+    nav a { color: #ccc; text-decoration: none; transition: 0.3s; }
+    nav a:hover, nav a.active { color: #00ff99; }
+
+    main {
+      min-height: calc(100vh - 120px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+      text-align: left;
+    }
+
+    section {
+      background: rgba(255,255,255,0.06);
+      padding: 2.5rem;
+      border-radius: 15px;
+      max-width: 900px;
+      width: 100%;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 25px rgba(0,255,153,0.15);
+    }
+
+    h2 { font-size: 2rem; margin-bottom: 1rem; color: #97cc10; }
+    h3 { margin-top: 1.5rem; margin-bottom: 0.5rem; color: #00ff99; }
+
+    p, li { color: #ddd; line-height: 1.6; }
+
+    ul { margin-left: 1.2rem; }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: rgba(0,0,0,0.65);
+      margin-top: 2rem;
+    }
+
+    footer p { color: #aaa; }
+  </style>
+
+</head>
+<body>
+
+<header>
+  <nav>
+    <h1>Renewable Energy</h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="calculator.html">Calculator</a></li>
+      <li><a class="active" href="resources.html">Resources</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="faqs.html">FAQs</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section>
+    <h2>Useful Resources for SDG 7</h2>
+    <p>
+      Here are reliable sources, guides, and tools to help you understand more about
+      renewable energy, sustainable development, and global clean-energy initiatives.
+    </p>
+
+    <h3>1. Official SDG Resources</h3>
+    <ul>
+      <li>United Nations SDG 7 Overview</li>
+      <li>Global SDG Progress Report</li>
+      <li>UN Data on Energy Access</li>
+    </ul>
+
+    <h3>2. Renewable Energy Learning Platforms</h3>
+    <ul>
+      <li>Solar Basics: Understanding photovoltaic systems</li>
+      <li>Wind Energy Fundamentals: Turbine efficiency & airflow principles</li>
+      <li>Smart Grid Basics</li>
+      <li>Energy Conservation Techniques</li>
+    </ul>
+
+    <h3>3. Free Tools & Calculators</h3>
+    <ul>
+      <li>Solar Irradiance Checker</li>
+      <li>Carbon Footprint Analyzer</li>
+      <li>Renewable Energy Project Estimator</li>
+    </ul>
+
+    <h3>4. Research Papers & Reports</h3>
+    <ul>
+      <li>IEA World Energy Outlook</li>
+      <li>IPCC Climate Impact Reports</li>
+      <li>MNRE India Renewable Energy Growth Analysis</li>
+    </ul>
+
+    <h3>5. Organizations Working on Clean Energy</h3>
+    <ul>
+      <li>IRENA</li>
+      <li>UNDP Energy Transition Team</li>
+      <li>World Bank Clean Energy Initiative</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2025 SDG 7 | Affordable & Clean Energy Project</p>
+</footer>
+
+</body>
+</html>

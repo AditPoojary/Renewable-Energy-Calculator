@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Renewable Energy Calculator | SDG 7</title>
+
+  <!-- INTERNAL CSS -->
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Poppins", sans-serif; }
+
+    body {
+      min-height: 100vh;
+      color: #fff;
+      background: url("https://media.istockphoto.com/id/615101444/photo/sunbeams-in-dark-and-foggy-autumn-forest.jpg?s=612x612&w=0&k=20&c=p98_vuWBCUiC-vH4EyifqCcS5XWoU5o6u4XOWmL86qM=") no-repeat center/cover;
+      position: relative;
+      overflow-x: hidden;
+
+      /* added transition */
+      opacity: 0;
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    /* Dark overlay */
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      backdrop-filter: blur(2px);
+      z-index: -1;
+    }
+
+    header {
+      background: rgba(0,0,0,0.6);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      width: 100%;
+      backdrop-filter: blur(4px);
+      z-index: 10;
+    }
+
+    nav h1 { color: #97cc10; font-weight: 600; font-size: 1.6rem; }
+    nav ul { display: flex; list-style: none; gap: 1.5rem; }
+    nav a { color: #ccc; text-decoration: none; transition: 0.3s; }
+    nav a:hover, nav a.active { color: #00ff99; }
+
+    main {
+      min-height: calc(100vh - 120px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    section {
+      background: rgba(255,255,255,0.06);
+      padding: 2.5rem;
+      border-radius: 15px;
+      max-width: 700px;
+      width: 100%;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 25px rgba(0,255,153,0.15);
+      animation: fadeIn 1s ease;
+    }
+
+    h2 { font-size: 2rem; margin-bottom: 1.5rem; color: #97cc10; }
+
+    form { display: flex; flex-direction: column; gap: 1.2rem; }
+
+    label { text-align: left; font-weight: 500; color: #ccc; }
+    input, select {
+      padding: 0.7rem 1rem;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+      outline: none;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+    }
+
+    input::placeholder { color: #ddd; }
+
+    .button {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.9rem 1.8rem;
+      background: linear-gradient(90deg, #00ff99, #00ccff);
+      color: #000;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.3s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .button:hover { opacity: 0.85; transform: scale(1.05); }
+
+    #results {
+      display: none;
+      margin-top: 2rem;
+      flex-direction: column;
+      gap: 1rem;
+      text-align: left;
+    }
+
+    .result-card {
+      background: rgba(255,255,255,0.08);
+      padding: 1rem 1.5rem;
+      border-radius: 10px;
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-weight: 500;
+      box-shadow: 0 0 15px rgba(0,255,153,0.2);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: rgba(0,0,0,0.65);
+      position: relative;
+      margin-top: 2rem;
+    }
+
+    footer p { color: #aaa; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <h1>Renewable Energy</h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a class="active" href="calculator.html">Calculator</a></li>
+
+      <!-- added exactly what you asked -->
+      <li><a href="resources.html">Resources</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="faqs.html">FAQs</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section>
+    <h2>Renewable Energy Savings Calculator</h2>
+
+    <form id="energyForm">
+      <label for="usage">Average Monthly Energy Usage (kWh)</label>
+      <input type="number" id="usage" placeholder="Enter your monthly usage" required>
+
+      <label for="region">Select Your Region</label>
+      <select id="region" required>
+        <option value="" disabled selected>Choose region</option>
+        <option value="high">High Sun/Wind</option>
+        <option value="medium">Moderate Sun/Wind</option>
+        <option value="low">Low Sun/Wind</option>
+      </select>
+
+      <button type="submit" class="button">Calculate</button>
+    </form>
+
+    <div id="results">
+      <div class="result-card" id="solarPotential"></div>
+      <div class="result-card" id="windPotential"></div>
+      <div class="result-card" id="savings"></div>
+      <div class="result-card" id="co2Reduction"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2025 SDG 7 | Affordable & Clean Energy Project</p>
+</footer>
+
+<script>
+  const form = document.getElementById('energyForm');
+  const resultsDiv = document.getElementById('results');
+  const solarOutput = document.getElementById('solarPotential');
+  const windOutput = document.getElementById('windPotential');
+  const savingsOutput = document.getElementById('savings');
+  const co2Output = document.getElementById('co2Reduction');
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+   
+    const usage = parseFloat(document.getElementById('usage').value);
+    const region = document.getElementById('region').value;
+
+    if(!usage || !region) return;
+
+    let factor;
+    if(region==='high') factor=1.2;
+    else if(region==='medium') factor=1;
+    else factor=0.8;
+
+    const solarPotential = (usage * factor * 0.75).toFixed(1);
+    const windPotential = (usage * factor * 0.65).toFixed(1);
+    const savings = (usage * factor * 9.5).toFixed(2);
+    const co2Reduction = (usage * factor * 0.5).toFixed(1);
+
+    solarOutput.textContent = `🌞Estimated Solar Energy Potential: ${solarPotential} kWh/month`;
+    windOutput.textContent = `🌬️Estimated Wind Energy Potential: ${windPotential} kWh/month`;
+    savingsOutput.textContent = `💰Estimated Monthly Savings: ₹${savings}`;
+    co2Output.textContent = `🌱Estimated CO₂ Reduction: ${co2Reduction} kg/month`;
+
+    resultsDiv.style.display = 'flex';
+  });
+</script>
+
+</body>
+</html>

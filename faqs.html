@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FAQs | SDG 7</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Poppins", sans-serif; }
+
+    body {
+      min-height: 100vh;
+      color: #fff;
+      background: url("https://media.istockphoto.com/id/615101444/photo/sunbeams-in-dark-and-foggy-autumn-forest.jpg?s=612x612&w=0&k=20&c=p98_vuWBCUiC-vH4EyifqCcS5XWoU5o6u4XOWmL86qM=") no-repeat center/cover;
+      position: relative;
+      overflow-x: hidden;
+      opacity: 0;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      backdrop-filter: blur(2px);
+      z-index: -1;
+    }
+
+    header {
+      background: rgba(0,0,0,0.6);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      width: 100%;
+      backdrop-filter: blur(4px);
+      z-index: 10;
+    }
+
+    nav h1 { color: #97cc10; font-weight: 600; font-size: 1.6rem; }
+    nav ul { display: flex; list-style: none; gap: 1.5rem; }
+    nav a { color: #ccc; text-decoration: none; transition: 0.3s; }
+    nav a:hover, nav a.active { color: #00ff99; }
+
+    main {
+      min-height: calc(100vh - 120px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+      text-align: left;
+    }
+
+    section {
+      background: rgba(255,255,255,0.06);
+      padding: 2.5rem;
+      border-radius: 15px;
+      max-width: 900px;
+      width: 100%;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 25px rgba(0,255,153,0.15);
+    }
+
+    h2 { font-size: 2rem; margin-bottom: 1rem; color: #97cc10; }
+    .faq-item { margin-bottom: 1.25rem; }
+    .faq-item h3 { margin-bottom: 0.4rem; color: #00ff99; font-size: 1.05rem; }
+    .faq-item p { color: #ddd; line-height: 1.6; }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: rgba(0,0,0,0.65);
+      margin-top: 2rem;
+    }
+    footer p { color: #aaa; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <h1>Renewable Energy</h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="calculator.html">Calculator</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a class="active" href="faqs.html">FAQs</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Frequently Asked Questions</h2>
+
+      <div class="faq-item">
+        <h3>What is SDG 7?</h3>
+        <p>SDG 7 is the UN goal to ensure access to affordable, reliable, sustainable and modern energy for all by 2030.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>How does the calculator estimate savings?</h3>
+        <p>The calculator uses your monthly kWh input, applies a regional factor, and multiplies by an approximate cost per kWh to estimate savings and CO₂ reduction. It’s a simple estimator, not a full engineering study.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Can I rely only on solar or wind?</h3>
+        <p>Local conditions matter. Solar works best in high-irradiance areas; wind in consistent-wind regions. Many projects combine sources and storage for reliability.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>How accurate are the CO₂ reduction numbers?</h3>
+        <p>They are rough estimates using average emission factors. For precise carbon accounting, use location-specific grid emission factors and lifecycle analyses.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Who should I contact for more help?</h3>
+        <p>Use the Contact page for team details and queries; for technical projects consult certified installers or local energy agencies.</p>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 SDG 7 | Affordable & Clean Energy Project</p>
+  </footer>
+
+</body>
+</html>
